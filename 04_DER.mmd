@@ -1,0 +1,82 @@
+erDiagram
+    PACIENTE ||--o{ DIAGNOSTICO : possui
+    PROFISSIONAL ||--o{ DIAGNOSTICO : registra
+    PACIENTE ||--o{ PACIENTE_SINTOMA : apresenta
+    SINTOMA ||--o{ PACIENTE_SINTOMA : catalogado_em
+    PACIENTE ||--o{ TRATAMENTO : realiza
+    MODALIDADE_TRATAMENTO ||--o{ TRATAMENTO : classifica
+    PACIENTE ||--o{ ACOMPANHAMENTO : recebe
+    PROFISSIONAL ||--o{ ACOMPANHAMENTO : realiza
+    ESTUDO_CIENTIFICO ||--o{ RESULTADO_ESTUDO : publica
+
+    PACIENTE {
+      int id_paciente PK
+      varchar codigo_anonimo UK
+      date data_nascimento
+      enum sexo
+      varchar escolaridade
+      char estado
+      varchar municipio
+      enum origem_dado
+      date data_cadastro
+    }
+    PROFISSIONAL {
+      int id_profissional PK
+      varchar nome_ficticio
+      enum especialidade
+      varchar registro_ficticio UK
+    }
+    DIAGNOSTICO {
+      int id_diagnostico PK
+      int id_paciente FK
+      int id_profissional FK
+      date data_diagnostico
+      enum apresentacao
+    }
+    SINTOMA {
+      int id_sintoma PK
+      varchar nome UK
+      enum categoria
+    }
+    PACIENTE_SINTOMA {
+      int id_paciente PK,FK
+      int id_sintoma PK,FK
+      enum intensidade
+      date registrado_em
+    }
+    MODALIDADE_TRATAMENTO {
+      int id_modalidade PK
+      varchar nome UK
+      enum categoria
+    }
+    TRATAMENTO {
+      int id_tratamento PK
+      int id_paciente FK
+      int id_modalidade FK
+      date data_inicio
+      date data_fim
+      enum status
+    }
+    ACOMPANHAMENTO {
+      int id_acompanhamento PK
+      int id_paciente FK
+      int id_profissional FK
+      date data_atendimento
+      enum tipo_atendimento
+      enum percepcao_evolucao
+    }
+    ESTUDO_CIENTIFICO {
+      int id_estudo PK
+      varchar titulo
+      varchar pais
+      smallint ano_publicacao
+      varchar url_fonte
+    }
+    RESULTADO_ESTUDO {
+      int id_resultado PK
+      int id_estudo FK
+      varchar populacao
+      varchar indicador
+      decimal percentual
+      int tamanho_amostra
+    }
